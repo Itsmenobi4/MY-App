@@ -1,0 +1,166 @@
+-- CREATE DATABASE IF NOT EXISTS `rt_rw_management` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- USE `rt_rw_management`;
+
+-- CREATE TABLE `warga` (
+--   `id_warga` int(11) NOT NULL AUTO_INCREMENT,
+--   `nik` varchar(16) NOT NULL,
+--   `no_kk` varchar(20) DEFAULT NULL,
+--   `nama_lengkap` varchar(255) NOT NULL,
+--   `tempat_lahir` varchar(100) DEFAULT NULL,
+--   `tanggal_lahir` date DEFAULT NULL,
+--   `jenis_kelamin` enum('L','P') DEFAULT NULL,
+--   `alamat` text DEFAULT NULL,
+--   `rt` varchar(5) DEFAULT NULL,
+--   `rw` varchar(5) DEFAULT NULL,
+--   `status_hubungan_dalam_keluarga` varchar(50) DEFAULT NULL,
+--   `status_tinggal` enum('Menetap','Kontrak','Pindah') DEFAULT 'Menetap',
+--   `no_telepon` varchar(20) DEFAULT NULL,
+--   `pekerjaan` varchar(100) DEFAULT NULL,
+--   `pendidikan_terakhir` varchar(50) DEFAULT NULL,
+--   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
+--   PRIMARY KEY (`id_warga`),
+--   UNIQUE KEY `nik` (`nik`),
+--   KEY `rt` (`rt`)
+-- ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- CREATE TABLE `kegiatan_kerja_bakti` (
+--   `id_kegiatan` int(11) NOT NULL AUTO_INCREMENT,
+--   `judul_kegiatan` varchar(255) NOT NULL,
+--   `deskripsi` text DEFAULT NULL,
+--   `tanggal` date NOT NULL,
+--   `waktu_mulai` time DEFAULT NULL,
+--   `waktu_selesai` time DEFAULT NULL,
+--   `lokasi` varchar(255) DEFAULT NULL,
+--   `penanggung_jawab` varchar(100) DEFAULT NULL,
+--   `target_peserta` int(11) DEFAULT NULL,
+--   `created_by` int(11) DEFAULT NULL,
+--   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
+--   PRIMARY KEY (`id_kegiatan`),
+--   KEY `tanggal` (`tanggal`)
+-- ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- CREATE TABLE `kehadiran_kerja_bakti` (
+--   `id_absensi` int(11) NOT NULL AUTO_INCREMENT,
+--   `id_kegiatan` int(11) NOT NULL,
+--   `id_warga` int(11) NOT NULL,
+--   `hadir` enum('Hadir','Izin','Sakit','Alfa') NOT NULL DEFAULT 'Hadir',
+--   `keterangan` text DEFAULT NULL,
+--   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
+--   PRIMARY KEY (`id_absensi`),
+--   UNIQUE KEY `unique_absensi` (`id_kegiatan`,`id_warga`),
+--   KEY `id_kegiatan` (`id_kegiatan`),
+--   KEY `id_warga` (`id_warga`),
+--   CONSTRAINT `kehadiran_kerja_bakti_ibfk_1` FOREIGN KEY (`id_kegiatan`) REFERENCES `kegiatan_kerja_bakti` (`id_kegiatan`) ON DELETE CASCADE,
+--   CONSTRAINT `kehadiran_kerja_bakti_ibfk_2` FOREIGN KEY (`id_warga`) REFERENCES `warga` (`id_warga`) ON DELETE CASCADE
+-- ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- CREATE TABLE `jadwal_ronda` (
+--   `id_jadwal` int(11) NOT NULL AUTO_INCREMENT,
+--   `tanggal` date NOT NULL,
+--   `shift` varchar(50) NOT NULL,
+--   `id_warga1` int(11) NOT NULL,
+--   `id_warga2` int(11) NOT NULL,
+--   `id_warga3` int(11) DEFAULT NULL,
+--   `status_terlaksana` tinyint(1) DEFAULT 0,
+--   `catatan` text DEFAULT NULL,
+--   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
+--   PRIMARY KEY (`id_jadwal`),
+--   UNIQUE KEY `unique_shift` (`tanggal`,`shift`),
+--   KEY `id_warga1` (`id_warga1`),
+--   KEY `id_warga2` (`id_warga2`),
+--   KEY `id_warga3` (`id_warga3`),
+--   CONSTRAINT `jadwal_ronda_ibfk_1` FOREIGN KEY (`id_warga1`) REFERENCES `warga` (`id_warga`),
+--   CONSTRAINT `jadwal_ronda_ibfk_2` FOREIGN KEY (`id_warga2`) REFERENCES `warga` (`id_warga`),
+--   CONSTRAINT `jadwal_ronda_ibfk_3` FOREIGN KEY (`id_warga3`) REFERENCES `warga` (`id_warga`) ON DELETE SET NULL
+-- ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- CREATE TABLE `iuran_kas` (
+--   `id_iuran` int(11) NOT NULL AUTO_INCREMENT,
+--   `id_warga` int(11) NOT NULL,
+--   `bulan` varchar(20) NOT NULL,
+--   `nominal_iuran` decimal(15,2) NOT NULL,
+--   `tanggal_bayar` date DEFAULT NULL,
+--   `status_pembayaran` enum('Lunas','Belum','Terlambat') DEFAULT 'Belum',
+--   `diterima_oleh` varchar(100) DEFAULT NULL,
+--   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
+--   PRIMARY KEY (`id_iuran`),
+--   UNIQUE KEY `unique_iuran` (`id_warga`,`bulan`),
+--   KEY `id_warga` (`id_warga`),
+--   CONSTRAINT `iuran_kas_ibfk_1` FOREIGN KEY (`id_warga`) REFERENCES `warga` (`id_warga`) ON DELETE CASCADE
+-- ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- CREATE TABLE `pengumuman` (
+--   `id_pengumuman` int(11) NOT NULL AUTO_INCREMENT,
+--   `judul` varchar(255) NOT NULL,
+--   `isi` text NOT NULL,
+--   `tanggal_berlaku` date NOT NULL,
+--   `tanggal_berakhir` date DEFAULT NULL,
+--   `prioritas` enum('Biasa','Penting','Darurat') DEFAULT 'Biasa',
+--   `dibuat_oleh` int(11) DEFAULT NULL,
+--   `tanggal_dibuat` timestamp DEFAULT CURRENT_TIMESTAMP,
+--   PRIMARY KEY (`id_pengumuman`),
+--   KEY `prioritas` (`prioritas`),
+--   KEY `tanggal_berlaku` (`tanggal_berlaku`)
+-- ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- CREATE TABLE `pengurus_rt_rw` (
+--   `id_pengurus` int(11) NOT NULL AUTO_INCREMENT,
+--   `nama` varchar(255) NOT NULL,
+--   `jabatan` varchar(100) NOT NULL,
+--   `no_telepon` varchar(20) DEFAULT NULL,
+--   `periode` varchar(20) DEFAULT NULL,
+--   `status_aktif` tinyint(1) DEFAULT 1,
+--   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
+--   PRIMARY KEY (`id_pengurus`),
+--   UNIQUE KEY `jabatan` (`jabatan`)
+-- ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- INSERT INTO `pengurus_rt_rw` (`nama`, `jabatan`, `no_telepon`, `periode`) VALUES
+-- ('Budi Santoso', 'Ketua RT', '081234567890', '2025-2026'),
+-- ('Siti Aminah', 'Sekretaris RT', '081234567891', '2025-2026'),
+-- ('Ahmad Yani', 'Bendahara RT', '081234567892', '2025-2026');
+
+-- -- Dummy data: warga
+-- INSERT INTO `warga` 
+-- (`nik`, `no_kk`, `nama_lengkap`, `tempat_lahir`, `tanggal_lahir`, `jenis_kelamin`, `alamat`, `rt`, `rw`, 
+--  `status_hubungan_dalam_keluarga`, `status_tinggal`, `no_telepon`, `pekerjaan`, `pendidikan_terakhir`)
+-- VALUES
+-- ('3201010000000001','3201010000001','Andi Saputra','Bandung','1990-05-12','L','Jl. Melati No.1','01','01','Kepala Keluarga','Menetap','081300000001','Wiraswasta','S1'),
+-- ('3201010000000002','3201010000001','Siti Rahmawati','Bandung','1992-09-30','P','Jl. Melati No.1','01','01','Istri','Menetap','081300000002','Ibu Rumah Tangga','SMA'),
+-- ('3201010000000003','3201010000001','Rafi Ahmad','Bandung','2015-01-20','L','Jl. Melati No.1','01','01','Anak','Menetap','081300000003','-','SMP');
+
+-- -- Dummy data: kegiatan kerja bakti
+-- INSERT INTO `kegiatan_kerja_bakti`
+-- (`judul_kegiatan`, `deskripsi`, `tanggal`, `waktu_mulai`, `waktu_selesai`, `lokasi`, `penanggung_jawab`, `target_peserta`, `created_by`)
+-- VALUES
+-- ('Kerja Bakti Bulanan','Kerja bakti bersih lingkungan RT/RW','2026-05-03','18:00:00','20:00:00','Lingkungan RT 01','Budi Santoso',50,1),
+-- ('Kerja Bakti Gotong Royong','Perbaikan fasilitas umum','2026-04-26','16:00:00','18:00:00','Balai Warga','Ahmad Yani',40,1);
+
+-- -- Dummy data: kehadiran kerja bakti (absensi)
+-- INSERT INTO `kehadiran_kerja_bakti` (`id_kegiatan`,`id_warga`,`hadir`,`keterangan`) VALUES
+-- (1,1,'Hadir',''),
+-- (1,2,'Izin','Ada keperluan keluarga'),
+-- (1,3,'Hadir',''),
+-- (2,1,'Hadir',''),
+-- (2,2,'Alfa','Tidak hadir'),
+-- (2,3,'Hadir','');
+
+-- -- Dummy data: jadwal ronda
+-- INSERT INTO `jadwal_ronda`
+-- (`tanggal`,`shift`,`id_warga1`,`id_warga2`,`id_warga3`,`status_terlaksana`,`catatan`)
+-- VALUES
+-- ('2026-05-05','Shift 1 (19-22)',1,2,3,0,NULL),
+-- ('2026-05-06','Shift 2 (22-01)',2,3,NULL,0,NULL);
+
+-- -- Dummy data: iuran kas
+-- INSERT INTO `iuran_kas`
+-- (`id_warga`,`bulan`,`nominal_iuran`,`tanggal_bayar`,`status_pembayaran`,`diterima_oleh`)
+-- VALUES
+-- (1,'Mei 2026',50000,'2026-05-01','Lunas','Ahmad Yani'),
+-- (2,'Mei 2026',50000,'2026-05-02','Lunas','Ahmad Yani'),
+-- (3,'Mei 2026',50000,'2026-05-02','Belum','Ahmad Yani');
+
+-- -- Dummy data: pengumuman
+-- INSERT INTO `pengumuman`
+-- (`judul`,`isi`,`tanggal_berlaku`,`tanggal_berakhir`,`prioritas`,`dibuat_oleh`)
+-- VALUES

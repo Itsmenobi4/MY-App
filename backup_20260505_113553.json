@@ -1,0 +1,281 @@
+{
+  "warga": [
+    {
+      "id_warga": 1,
+      "nik": "3201010000000001",
+      "no_kk": "3201010000001",
+      "nama_lengkap": "Andi Saputra",
+      "tempat_lahir": "Bandung",
+      "tanggal_lahir": "1990-05-12",
+      "jenis_kelamin": "L",
+      "alamat": "Jl. Melati No.1",
+      "rt": "01",
+      "rw": "01",
+      "status_hubungan_dalam_keluarga": "Kepala Keluarga",
+      "status_tinggal": "Menetap",
+      "no_telepon": "081300000001",
+      "pekerjaan": "Wiraswasta",
+      "pendidikan_terakhir": "S1",
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_warga": 2,
+      "nik": "3201010000000002",
+      "no_kk": "3201010000001",
+      "nama_lengkap": "Siti Rahmawati",
+      "tempat_lahir": "Bandung",
+      "tanggal_lahir": "1992-09-30",
+      "jenis_kelamin": "P",
+      "alamat": "Jl. Melati No.1",
+      "rt": "01",
+      "rw": "01",
+      "status_hubungan_dalam_keluarga": "Istri",
+      "status_tinggal": "Menetap",
+      "no_telepon": "081300000002",
+      "pekerjaan": "Ibu Rumah Tangga",
+      "pendidikan_terakhir": "SMA",
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_warga": 3,
+      "nik": "3201010000000003",
+      "no_kk": "3201010000001",
+      "nama_lengkap": "Rafi Ahmad",
+      "tempat_lahir": "Bandung",
+      "tanggal_lahir": "2015-01-20",
+      "jenis_kelamin": "L",
+      "alamat": "Jl. Melati No.1",
+      "rt": "01",
+      "rw": "01",
+      "status_hubungan_dalam_keluarga": "Anak",
+      "status_tinggal": "Menetap",
+      "no_telepon": "081300000003",
+      "pekerjaan": "influencer",
+      "pendidikan_terakhir": "SMP",
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_warga": 4,
+      "nik": "3201010000000004",
+      "no_kk": "3201010000001",
+      "nama_lengkap": "Yati Faradillah",
+      "tempat_lahir": "Jakarta ",
+      "tanggal_lahir": "2009-11-22",
+      "jenis_kelamin": "P",
+      "alamat": "Isekai",
+      "rt": "1",
+      "rw": "1",
+      "status_hubungan_dalam_keluarga": "belum menikah",
+      "status_tinggal": "Menetap",
+      "no_telepon": "097564322",
+      "pekerjaan": "siswi",
+      "pendidikan_terakhir": "SMK",
+      "created_at": "2026-05-05 11:04:15"
+    }
+  ],
+  "kegiatan_kerja_bakti": [
+    {
+      "id_kegiatan": 1,
+      "judul_kegiatan": "Kerja Bakti Bulanan",
+      "deskripsi": "Kerja bakti bersih lingkungan RT/RW",
+      "tanggal": "2026-05-03",
+      "waktu_mulai": "18:00:00",
+      "waktu_selesai": "20:00:00",
+      "lokasi": "Lingkungan RT 01",
+      "penanggung_jawab": "Budi Santoso",
+      "target_peserta": 50,
+      "created_by": 1,
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_kegiatan": 2,
+      "judul_kegiatan": "Kerja Bakti Gotong Royong",
+      "deskripsi": "Perbaikan fasilitas umum",
+      "tanggal": "2026-04-26",
+      "waktu_mulai": "16:00:00",
+      "waktu_selesai": "18:00:00",
+      "lokasi": "Balai Warga",
+      "penanggung_jawab": "Ahmad Yani",
+      "target_peserta": 40,
+      "created_by": 1,
+      "created_at": "2026-05-05 10:56:09"
+    }
+  ],
+  "kehadiran_kerja_bakti": [
+    {
+      "id_absensi": 1,
+      "id_kegiatan": 1,
+      "id_warga": 1,
+      "hadir": "Hadir",
+      "keterangan": "",
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_absensi": 2,
+      "id_kegiatan": 1,
+      "id_warga": 2,
+      "hadir": "Izin",
+      "keterangan": "Ada keperluan keluarga",
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_absensi": 3,
+      "id_kegiatan": 1,
+      "id_warga": 3,
+      "hadir": "Hadir",
+      "keterangan": "",
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_absensi": 4,
+      "id_kegiatan": 2,
+      "id_warga": 1,
+      "hadir": "Hadir",
+      "keterangan": "",
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_absensi": 5,
+      "id_kegiatan": 2,
+      "id_warga": 2,
+      "hadir": "Alfa",
+      "keterangan": "Tidak hadir",
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_absensi": 6,
+      "id_kegiatan": 2,
+      "id_warga": 3,
+      "hadir": "Hadir",
+      "keterangan": "",
+      "created_at": "2026-05-05 10:56:09"
+    }
+  ],
+  "jadwal_ronda": [
+    {
+      "id_jadwal": 1,
+      "tanggal": "2026-05-05",
+      "shift": "Shift 1 (19-22)",
+      "id_warga1": 1,
+      "id_warga2": 2,
+      "id_warga3": 3,
+      "status_terlaksana": 0,
+      "catatan": null,
+      "created_at": "2026-05-05 10:56:10"
+    },
+    {
+      "id_jadwal": 2,
+      "tanggal": "2026-05-06",
+      "shift": "Shift 2 (22-01)",
+      "id_warga1": 2,
+      "id_warga2": 3,
+      "id_warga3": null,
+      "status_terlaksana": 0,
+      "catatan": null,
+      "created_at": "2026-05-05 10:56:10"
+    }
+  ],
+  "iuran_kas": [
+    {
+      "id_iuran": 1,
+      "id_warga": 1,
+      "bulan": "Mei 2026",
+      "nominal_iuran": "50000.00",
+      "tanggal_bayar": "2026-05-01",
+      "status_pembayaran": "Lunas",
+      "diterima_oleh": "Ahmad Yani",
+      "created_at": "2026-05-05 10:56:10"
+    },
+    {
+      "id_iuran": 2,
+      "id_warga": 2,
+      "bulan": "Mei 2026",
+      "nominal_iuran": "50000.00",
+      "tanggal_bayar": "2026-05-02",
+      "status_pembayaran": "Lunas",
+      "diterima_oleh": "Ahmad Yani",
+      "created_at": "2026-05-05 10:56:10"
+    },
+    {
+      "id_iuran": 3,
+      "id_warga": 3,
+      "bulan": "Mei 2026",
+      "nominal_iuran": "50000.00",
+      "tanggal_bayar": "2026-05-02",
+      "status_pembayaran": "Lunas",
+      "diterima_oleh": "Ahmad Yani",
+      "created_at": "2026-05-05 10:56:10"
+    },
+    {
+      "id_iuran": 4,
+      "id_warga": 4,
+      "bulan": "Mei 2025",
+      "nominal_iuran": "12000000.00",
+      "tanggal_bayar": "2026-05-05",
+      "status_pembayaran": "Lunas",
+      "diterima_oleh": "developer",
+      "created_at": "2026-05-05 11:07:31"
+    }
+  ],
+  "pengumuman": [
+    {
+      "id_pengumuman": 1,
+      "judul": "Info Kerja Bakti",
+      "isi": "Kerja bakti pada tanggal 03 Mei 2026 pukul 18.00 WIB.",
+      "tanggal_berlaku": "2026-05-03",
+      "tanggal_berakhir": "2026-05-03",
+      "prioritas": "Penting",
+      "dibuat_oleh": 1,
+      "tanggal_dibuat": "2026-05-05 10:56:10"
+    },
+    {
+      "id_pengumuman": 2,
+      "judul": "Waspada Dini",
+      "isi": "Himbauan menjaga keamanan lingkungan.",
+      "tanggal_berlaku": "2026-05-01",
+      "tanggal_berakhir": null,
+      "prioritas": "Biasa",
+      "dibuat_oleh": 2,
+      "tanggal_dibuat": "2026-05-05 10:56:10"
+    },
+    {
+      "id_pengumuman": 3,
+      "judul": "Pemberitahuan Darurat",
+      "isi": "Kegiatan mendadak karena kondisi tertentu.",
+      "tanggal_berlaku": "2026-05-06",
+      "tanggal_berakhir": "2026-05-06",
+      "prioritas": "Darurat",
+      "dibuat_oleh": 3,
+      "tanggal_dibuat": "2026-05-05 10:56:10"
+    }
+  ],
+  "pengurus_rt_rw": [
+    {
+      "id_pengurus": 1,
+      "nama": "Budi Santoso",
+      "jabatan": "Ketua RT",
+      "no_telepon": "081234567890",
+      "periode": "2025-2026",
+      "status_aktif": 1,
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_pengurus": 2,
+      "nama": "Siti Aminah",
+      "jabatan": "Sekretaris RT",
+      "no_telepon": "081234567891",
+      "periode": "2025-2026",
+      "status_aktif": 1,
+      "created_at": "2026-05-05 10:56:09"
+    },
+    {
+      "id_pengurus": 3,
+      "nama": "Ahmad Yani",
+      "jabatan": "Bendahara RT",
+      "no_telepon": "081234567892",
+      "periode": "2025-2026",
+      "status_aktif": 1,
+      "created_at": "2026-05-05 10:56:09"
+    }
+  ]
+}
